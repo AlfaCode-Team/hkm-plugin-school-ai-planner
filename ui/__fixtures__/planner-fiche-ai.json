@@ -1,0 +1,35 @@
+{
+    "component": "Planner/Fiche",
+    "url": "/school-ai/fiches/2",
+    "version": "test",
+    "props": {
+        "fiche": {
+            "id": 2,
+            "titre": "Sheet produit par un modèle (test)",
+            "classe": "7ème année EB",
+            "niveau": "Secondaire",
+            "matiere_label": "DOMAINE DES SCIENCES • Mathématiques",
+            "type_label": "Secondaire",
+            "domaine": "",
+            "sous_domaine": "",
+            "page_from": null,
+            "page_to": null,
+            "created_at": "2026-11-15 15:33:07",
+            "origin": "ai",
+            "ai_model": "gpt-4o-mini",
+            "sections": [
+                {
+                    "title": "Informations générales",
+                    "fields": [
+                        {
+                            "id": "date",
+                            "label": "Date",
+                            "text": "Texte de test <img src=x onerror=\"alert(1)\"> & « guillemets »."
+                        }
+                    ]
+                }
+            ]
+        },
+        "refusal": null
+    }
+}

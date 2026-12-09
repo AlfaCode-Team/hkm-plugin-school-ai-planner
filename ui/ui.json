@@ -1,0 +1,9 @@
+{
+  "alias": "@school-ai-planner",
+  "entry": "index.ts",
+  "framework": "react",
+  "surfaces": {
+    "teacher": "teacher/Pages"
+  },
+  "dependencies": {}
+}

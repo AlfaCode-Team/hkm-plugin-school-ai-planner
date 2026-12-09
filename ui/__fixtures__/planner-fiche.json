@@ -1,0 +1,50 @@
+{
+    "component": "Planner/Fiche",
+    "url": "/school-ai/fiches/1",
+    "version": "test",
+    "props": {
+        "fiche": {
+            "id": 1,
+            "titre": "Les fractions",
+            "classe": "7ème année EB",
+            "niveau": "Secondaire",
+            "matiere_label": "DOMAINE DES SCIENCES • Mathématiques",
+            "type_label": "Secondaire",
+            "domaine": "",
+            "sous_domaine": "",
+            "page_from": 12,
+            "page_to": 14,
+            "created_at": "2026-11-15 15:33:07",
+            "origin": "manual",
+            "ai_model": null,
+            "sections": [
+                {
+                    "title": "Informations générales",
+                    "fields": [
+                        {
+                            "id": "date",
+                            "label": "Date",
+                            "text": "Texte de test 0 pour « date »."
+                        },
+                        {
+                            "id": "duree",
+                            "label": "Durée (minutes)",
+                            "text": "Texte de test 1 pour « duree »."
+                        },
+                        {
+                            "id": "materiel",
+                            "label": "Matériel",
+                            "text": "Texte de test 2 pour « materiel »."
+                        },
+                        {
+                            "id": "references",
+                            "label": "Références",
+                            "text": "Texte de test 3 pour « references »."
+                        }
+                    ]
+                }
+            ]
+        },
+        "refusal": null
+    }
+}

@@ -1,22 +1,158 @@
 {
     "name": "school-ai-planner",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "kernel": "^1.19.0",
     "solves": "school.ai_planner",
     "type": "module",
     "requires": [
         "database.management",
-        "http.client",
-        "storage.local",
-        "school.curriculum"
+        "http.client"
     ],
     "exposes": [
         "Plugins\\SchoolAiPlanner\\API\\Contracts\\SchoolAiPlannerContract"
     ],
-    "routes": [],
     "emits": [],
     "listens": [],
     "files": [],
-    "documentation": "AI-assisted lesson sheets (fiches pedagogiques), questionnaires and teacher evaluations.",
-    "config": []
+    "documentation": "AI-assisted lesson sheets (fiches de préparation) drafted from a book's pages, and the interros, devoirs and exercices built from them. Every draft is produced by an external model and is reviewed before it is saved.",
+    "routeFilters": [
+        "auth"
+    ],
+    "//": "The JSON API lives under /api/school-ai on its own group; the teacher pages sit on /school-ai in a second group. The prefix is on the GROUP, not on a module-wide routePrefix: a routePrefix is the root every group concatenates onto, so a page at /school-ai/... would compile to /api/school-ai/school-ai/... The pages group requires http.pageflow; the JSON API does not, so it does not pull Pageflow into its graph.",
+    "groups": [
+        {
+            "prefix": "/api/school-ai",
+            "routes": [
+                {
+                    "method": "GET",
+                    "path": "/fiches",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\FicheController@index",
+                    "name": "school_ai.fiches.index"
+                },
+                {
+                    "method": "POST",
+                    "path": "/fiches",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\FicheController@store",
+                    "name": "school_ai.fiches.store"
+                },
+                {
+                    "method": "GET",
+                    "path": "/fiches/matieres",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\FicheController@subjects",
+                    "name": "school_ai.fiches.subjects"
+                },
+                {
+                    "method": "POST",
+                    "path": "/fiches/draft",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\FicheController@draft",
+                    "name": "school_ai.fiches.draft",
+                    "filters": [
+                        "throttle:10,1"
+                    ]
+                },
+                {
+                    "method": "GET",
+                    "path": "/fiches/{id:num}",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\FicheController@show",
+                    "name": "school_ai.fiches.show"
+                },
+                {
+                    "method": "PUT",
+                    "path": "/fiches/{id:num}",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\FicheController@update",
+                    "name": "school_ai.fiches.update"
+                },
+                {
+                    "method": "GET",
+                    "path": "/evaluations",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\EvaluationController@index",
+                    "name": "school_ai.evaluations.index"
+                },
+                {
+                    "method": "POST",
+                    "path": "/evaluations",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\EvaluationController@store",
+                    "name": "school_ai.evaluations.store"
+                },
+                {
+                    "method": "POST",
+                    "path": "/evaluations/draft",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\EvaluationController@draft",
+                    "name": "school_ai.evaluations.draft",
+                    "filters": [
+                        "throttle:10,1"
+                    ]
+                },
+                {
+                    "method": "GET",
+                    "path": "/evaluations/{id:num}",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\EvaluationController@show",
+                    "name": "school_ai.evaluations.show"
+                },
+                {
+                    "method": "PUT",
+                    "path": "/evaluations/{id:num}",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\EvaluationController@update",
+                    "name": "school_ai.evaluations.update"
+                },
+                {
+                    "method": "DELETE",
+                    "path": "/evaluations/{id:num}",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\EvaluationController@destroy",
+                    "name": "school_ai.evaluations.destroy"
+                }
+            ]
+        },
+        {
+            "prefix": "/school-ai",
+            "requires": [
+                "http.pageflow"
+            ],
+            "routes": [
+                {
+                    "method": "GET",
+                    "path": "/fiches",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\AiPlannerPageController@fiches",
+                    "name": "school_ai.page.fiches"
+                },
+                {
+                    "method": "GET",
+                    "path": "/fiches/{id:num}",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\AiPlannerPageController@fiche",
+                    "name": "school_ai.page.fiche"
+                },
+                {
+                    "method": "GET",
+                    "path": "/evaluations",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\AiPlannerPageController@evaluations",
+                    "name": "school_ai.page.evaluations"
+                },
+                {
+                    "method": "GET",
+                    "path": "/evaluations/{id:num}",
+                    "handler": "Plugins\\SchoolAiPlanner\\Infrastructure\\Http\\Controllers\\AiPlannerPageController@evaluation",
+                    "name": "school_ai.page.evaluation"
+                }
+            ]
+        }
+    ],
+    "config": [
+        {
+            "key": "SCHOOL_AI_API_KEY",
+            "type": "string",
+            "required": true
+        },
+        {
+            "key": "SCHOOL_AI_MODEL",
+            "type": "string",
+            "required": false,
+            "default": "gpt-4o-mini"
+        },
+        {
+            "key": "SCHOOL_AI_BASE_URL",
+            "type": "string",
+            "required": false,
+            "default": "https://api.openai.com/v1"
+        }
+    ]
 }

@@ -1,0 +1,46 @@
+{
+    "component": "Planner/Evaluation",
+    "url": "/school-ai/evaluations/1?copie=eleve",
+    "version": "test",
+    "props": {
+        "evaluation": {
+            "id": 1,
+            "titre": "Interro 1",
+            "type_label": "Interrogation",
+            "classe": "7ème année EB",
+            "matiere_label": "DOMAINE DES SCIENCES • Mathématiques",
+            "consigne": "Répondez aux questions.",
+            "bareme_total": 20,
+            "duree_minutes": 15,
+            "date_prevue": "2026-11-20",
+            "status_label": "Prêt",
+            "origin": "manual",
+            "ai_model": null,
+            "questions": [
+                {
+                    "position": 1,
+                    "question": "Combien font 2 + 2 ?",
+                    "type_label": "Choix unique",
+                    "points": 10,
+                    "options": [
+                        {
+                            "texte": "Trois"
+                        },
+                        {
+                            "texte": "Quatre"
+                        }
+                    ]
+                },
+                {
+                    "position": 2,
+                    "question": "Expliquez la règle.",
+                    "type_label": "Réponse rédigée",
+                    "points": 10,
+                    "options": []
+                }
+            ]
+        },
+        "copie": "eleve",
+        "refusal": null
+    }
+}

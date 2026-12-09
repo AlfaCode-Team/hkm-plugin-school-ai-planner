@@ -1,0 +1,9 @@
+{
+    "component": "Planner/Fiche",
+    "url": "/school-ai/fiches/1",
+    "version": "test",
+    "props": {
+        "fiche": null,
+        "refusal": "Fiche introuvable."
+    }
+}

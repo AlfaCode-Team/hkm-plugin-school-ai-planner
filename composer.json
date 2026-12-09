@@ -1,6 +1,6 @@
 {
     "name": "alfacode-team/hkm-plugin-school-ai-planner",
-    "description": "AI-assisted lesson sheets (fiches pedagogiques), questionnaires and teacher evaluations.",
+    "description": "AI-assisted lesson sheets (fiches de preparation) drafted from a book, and the evaluations built from them.",
     "type": "library",
     "license": "MIT",
     "require": {

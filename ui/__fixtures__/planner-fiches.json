@@ -1,0 +1,28 @@
+{
+    "component": "Planner/Fiches",
+    "url": "/school-ai/fiches",
+    "version": "test",
+    "props": {
+        "fiches": [
+            {
+                "id": 2,
+                "titre": "Sheet produit par un modèle (test)",
+                "classe": "7ème année EB",
+                "niveau": "Secondaire",
+                "matiere_label": "DOMAINE DES SCIENCES • Mathématiques",
+                "type_label": "Secondaire",
+                "created_at": "2026-11-15 15:33:07"
+            },
+            {
+                "id": 1,
+                "titre": "Les fractions",
+                "classe": "7ème année EB",
+                "niveau": "Secondaire",
+                "matiere_label": "DOMAINE DES SCIENCES • Mathématiques",
+                "type_label": "Secondaire",
+                "created_at": "2026-11-15 15:33:07"
+            }
+        ],
+        "refusal": null
+    }
+}
